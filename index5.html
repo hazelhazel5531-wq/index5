@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>光學療程前皮膚類型測試 · 奢華肌本學</title>
+    <style>
+        /* 高訂貴婦風格 — 打破框架，運用不對稱、流暢線條、低調金屬光澤 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cormorant Garamond', 'Times New Roman', 'Didot', 'Goudy Old Style', 'Georgia', serif;
+        }
+
+        body {
+            background: #f3ebe4;  /* 頂級亞麻底色 */
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(215, 185, 165, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(200, 170, 145, 0.12) 0%, transparent 50%),
+                linear-gradient(145deg, #f7f0ea 0%, #eaded5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+        }
+
+        /* 主卡 — 打破傳統矩形，加入不對稱邊框與陰影層次 */
+        .assessment-card {
+            max-width: 960px;
+            width: 100%;
+            background: rgba(255, 250, 245, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 80px 80px 60px 60px;
+            border-radius: 120px 80px 160px 80px;  /* 不對稱邊角，更顯獨特 */
+            box-shadow: 
+                0 50px 80px -35px rgba(90, 55, 40, 0.4),
+                0 0 0 1px rgba(230, 200, 175, 0.6) inset,
+                0 0 30px rgba(255, 245, 235, 0.7) inset;
+            padding: 2.8rem 2.8rem 3.8rem;
+            border: 1px solid #e3cfbf;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* 裝飾性元素 — 右上角金箔質感 */
+        .assessment-card::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            width: 180px;
+            height: 120px;
+            background: radial-gradient(circle at 70% 20%, rgba(225, 190, 160, 0.35) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* 左上角細線藝術 */
+        .assessment-card::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            left: -10px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(ellipse at 20% 80%, rgba(200, 165, 140, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* 沒有品牌logo，直接用純文字優雅標題 */
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;  /* 靠右，不對稱美學 */
+            margin-bottom: 2rem;
+            border-bottom: none;
+            padding-bottom: 0;
+            position: relative;
+        }
+
+        /* 右側標章 — 手工感燙金邊框 */
+        .badge-clinical {
+            background: transparent;
+            color: #9f7b66;
+            padding: 0.6rem 2.2rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            border: 1.5px solid #c7a58b;
+            box-shadow: 0 8px 20px -8px rgba(160, 120, 90, 0.3);
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+            text-transform: uppercase;
+            font-style: italic;
+            margin-left: auto;
+        }
+
+        .header-pretest {
+            display: flex;
+            flex-direction: column;  /* 垂直堆疊，增加層次 */
+            align-items: flex-start;
+            border-bottom: 2px solid #decbbd;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        /* 裝飾手寫線條 */
+        .header-pretest::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 20px;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #dbbca8, transparent);
+        }
+
+        .title-section h1 {
+            font-size: 3rem;
+            font-weight: 350;
+            letter-spacing: 4px;
+            color: #583f33;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(255, 245, 235, 0.8);
+        }
+        .title-section h1 span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #ac826c;
+            letter-spacing: 3px;
+            margin-top: 8px;
+            font-style: italic;
+            word-spacing: 6px;
+        }
+
+        /* 進度條 — 設計成流金曲線 */
+        .progress-clinical {
+            background: #e7d7cc;
+            border-radius: 30px;
+            height: 8px;
+            margin: 2.5rem 0 0.8rem;
+            position: relative;
+            overflow: visible;
+            box-shadow: inset 0 2px 5px rgba(120, 70, 45, 0.1);
+        }
+        .progress-fill-clinical {
+            width: 0%;
+            height: 8px;
+            background: linear-gradient(90deg, #c59f89, #e2bba6, #d8a78b);
+            transition: width 0.5s cubic-bezier(0.25, 0.1, 0.15, 1);
+            border-radius: 30px;
+            position: relative;
+            box-shadow: 0 0 15px #eac7b2;
+        }
+        .progress-fill-clinical::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: -6px;
+            width: 20px;
+            height: 20px;
+            background: #f7e0d0;
+            border: 3px solid #b5886d;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #cfa386;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            color: #886c5b;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* 問題卡 — 不對稱內縮，立體陰影 */
+        .question-pane {
+            background: #fcf7f2;
+            border: 1px solid #e9d7cb;
+            padding: 2.5rem 2.8rem;
+            margin: 2rem 0 2.8rem;
+            box-shadow: 25px 25px 45px -25px #cfa98d, -10px -10px 30px -15px #fffcf9 inset;
+            border-radius: 100px 40px 100px 40px;  /* 不對稱 */
+            position: relative;
+        }
+
+        .question-num {
+            color: #b58b74;
+            font-size: 1rem;
+            letter-spacing: 5px;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        .question-text-clinical {
+            font-size: 2.2rem;
+            font-weight: 350;
+            color: #4b352b;
+            margin-bottom: 2.5rem;
+            line-height: 1.3;
+            padding-left: 1.8rem;
+            border-left: 4px solid #dbb79e;
+            font-style: normal;
+        }
+
+        .options-clinical {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .option-clinical-item {
+            background: #fffcf9;
+            border: 1px solid #e1ccbf;
+            padding: 1.5rem 2.2rem;
+            font-size: 1.4rem;
+            font-weight: 340;
+            color: #3f2d24;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 0 #cbb09d, 0 10px 25px -12px #b38064;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-radius: 80px 20px 80px 20px;  /* 不對稱邊角 */
+            line-height: 1.3;
+        }
+
+        .option-clinical-item::before {
+            content: '◉';
+            font-size: 1.8rem;
+            color: #cfa386;
+            margin-right: 0.8rem;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+
+        .option-clinical-item:hover {
+            background: #f7ece4;
+            border-color: #c7a080;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 0 #b5886d, 0 18px 35px -18px #aa795e;
+        }
+
+        .option-clinical-item.selected {
+            background: #f0ded2;
+            border-color: #b27f60;
+            box-shadow: 0 3px 0 #b27f60, 0 8px 20px -12px #7f5842;
+            transform: translateY(3px);
+        }
+
+        .option-clinical-item.selected::before {
+            content: '◉';
+            color: #9f6748;
+            opacity: 1;
+        }
+
+        /* 結果區塊 — 富麗、層次感 */
+        .result-clinical {
+            background: #fcf3ec;
+            border: 1px solid #e3cfc0;
+            padding: 3rem 3rem;
+            margin: 2rem 0 3rem;
+            text-align: left;
+            box-shadow: 0 45px 65px -35px #976e56, inset 0 0 0 2px #fffefc, inset 0 0 30px #fae9dd;
+            border-radius: 140px 60px 140px 60px;
+        }
+
+        .pretest-result-label {
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            color: #9e7762;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .result-type-clinical {
+            font-size: 4.2rem;
+            font-weight: 330;
+            color: #482f24;
+            line-height: 1.1;
+            margin: 0.2rem 0 0.8rem;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .result-desc-clinical {
+            font-size: 1.5rem;
+            color: #83614f;
+            font-style: italic;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        /* 知識卡片 — 優雅金邊 */
+        .knowledge-card {
+            background: #f8ede4;
+            padding: 2.2rem 2.2rem;
+            border: 1px solid #e2cdbc;
+            margin: 2.5rem 0 2rem;
+            border-left: 10px solid #d8b69b;
+            border-radius: 40px 0 60px 0;
+            box-shadow: 0 20px 30px -20px #b78e75;
+        }
+
+        .knowledge-card h3 {
+            font-size: 1.9rem;
+            font-weight: 380;
+            color: #613f30;
+            margin-bottom: 1.8rem;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .knowledge-card h3::before {
+            content: '✦';
+            font-size: 2.5rem;
+            color: #cfa07e;
+            font-weight: 300;
+        }
+
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.2rem;
+        }
+
+        .knowledge-item {
+            border-bottom: 1px dashed #d5b6a2;
+            padding-bottom: 0.8rem;
+        }
+
+        .knowledge-item h4 {
+            font-size: 1.5rem;
+            color: #976e56;
+            font-weight: 450;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .knowledge-item p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #3e2b21;
+            font-weight: 350;
+        }
+
+        .spf-recommend {
+            background: #e5d3c5;
+            color: #3f2b21;
+            padding: 1rem 2.5rem;
+            display: inline-block;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            border: none;
+            font-weight: 400;
+            margin-top: 1rem;
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 10px 15px -8px #ad826b;
+        }
+
+        /* 圖表區 — 讓它流動 */
+        .reference-chart {
+            margin: 3rem 0 2rem;
+            background: #efe3da;
+            padding: 2rem 1.5rem;
+            border: 1px solid #dac2b2;
+            border-radius: 70px 20px 70px 20px;
+            box-shadow: 0 0 0 5px #fcf3ed, 0 25px 35px -22px #9b7863;
+        }
+
+        .chart-title-clinical {
+            font-size: 1.8rem;
+            font-weight: 350;
+            color: #704f3d;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            letter-spacing: 3px;
+        }
+
+        .clinical-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 6px;
+            background: transparent;
+            font-size: 1rem;
+        }
+
+        .clinical-table th {
+            background: #dccbbf;
+            color: #3f2b21;
+            font-weight: 400;
+            letter-spacing: 0.8px;
+            padding: 16px 10px;
+            border: none;
+            font-size: 1.1rem;
+        }
+
+        .clinical-table td {
+            padding: 14px 10px;
+            background: #fcf4ed;
+            border: none;
+            color: #4c362b;
+            box-shadow: 0 4px 10px -6px #ac8b78;
+        }
+
+        .btn-restart-clinical {
+            background: transparent;
+            border: 1.8px solid #cfa98b;
+            color: #735544;
+            padding: 1rem 4rem;
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 2rem;
+            display: inline-block;
+            border-radius: 100px 20px 100px 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-restart-clinical:hover {
+            background: #cfa98b;
+            color: #fef5ed;
+            border-color: #996e54;
+            transform: scale(1.02);
+            box-shadow: 0 25px 35px -18px #8a624b;
+        }
+
+        .disclaimer-clinical {
+            font-size: 0.85rem;
+            color: #9f8272;
+            margin-top: 2.5rem;
+            border-top: 2px solid #e3cfc0;
+            padding-top: 1.8rem;
+            line-height: 1.8;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .footer-note-clinical {
+            margin-top: 2.5rem;
+            color: #b49786;
+            text-align: center;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .score-display {
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.3rem;
+            color: #73594a;
+            text-align: center;
+            font-weight: 350;
+        }
+
+        /* 手機微調 */
+        @media (max-width: 600px) {
+            .assessment-card {
+                padding: 1.8rem 1.5rem 2.5rem;
+                border-radius: 60px 30px 90px 30px;
+            }
+            .question-text-clinical {
+                font-size: 1.6rem;
+            }
+            .option-clinical-item {
+                font-size: 1.2rem;
+                padding: 1.2rem 1.5rem;
+            }
+            .result-type-clinical {
+                font-size: 3rem;
+            }
+            .badge-clinical {
+                font-size: 0.9rem;
+                padding: 0.4rem 1.2rem;
+            }
+            .knowledge-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="assessment-card">
+        <!-- 完全移除品牌logo，只剩下右側測試名稱 -->
+        <div class="brand-header">
+            <div class="badge-clinical">光學療程前皮膚類型測試</div>
+        </div>
+
+        <div class="header-pretest">
+            <div class="title-section">
+                <h1>Fitzpatrick<br>皮膚光型分析
+                    <span>為高訂光學療程而生</span>
+                </h1>
+            </div>
+        </div>
+
+        <!-- 動態內容主容器 (問卷與結果) -->
+        <div id="dynamicClinicalContent"></div>
+
+        <!-- 菲茨參考表 (固定顯示) 加入奢華感 -->
+        <div class="reference-chart">
+            <div class="chart-title-clinical">📋 菲茨帕特里克分級 I–VI</div>
+            <div style="overflow-x: auto;">
+                <table class="clinical-table">
+                    <thead><tr><th>類型</th><th>曬傷反應</th><th>曬黑能力</th><th>療程建議參數</th></tr></thead>
+                    <tbody>
+                        <tr><td>I · 極度白皙</td><td>總是曬傷</td><td>從不曬黑</td><td>SPF 50+，最低能量</td></tr>
+                        <tr><td>II · 白皙</td><td>通常曬傷</td><td>輕微曬黑</td><td>SPF 30–50，謹慎</td></tr>
+                        <tr><td>III · 中等</td><td>有時曬傷</td><td>逐漸曬黑</td><td>SPF 30+，常規</td></tr>
+                        <tr><td>IV · 橄欖色</td><td>很少曬傷</td><td>容易曬黑</td><td>SPF 15–30，可稍高</td></tr>
+                        <tr><td>V · 棕色</td><td>極少曬傷</td><td>非常容易</td><td>SPF 15+，留意反黑</td></tr>
+                        <tr><td>VI · 深棕色</td><td>幾乎不曬傷</td><td>極易曬黑</td><td>SPF 15+，長波長</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="disclaimer-clinical">
+            ⚕️ 此評估根據 Fitzpatrick 分類法設計，用於初步了解皮膚對光學療程的可能反應。最終參數需由專業醫師當面評估。所有皮膚類型均有對應安全規範。
+        </div>
+        <div class="footer-note-clinical">巴黎 · 高訂肌本學</div>
+    </div>
+
+    <script>
+        (function() {
+            const questions = [
+                {
+                    text: "1. 您未經防曬的皮膚在首次暴露於初夏陽光約45–60分鐘後，典型反應為何？",
+                    options: ["延遲性紅斑、疼痛性曬傷，可能脫皮", "明顯紅斑，通常伴隨脫皮", "輕度紅斑，或逐漸變深", "無紅斑，直接曬黑"],
+                    scores: [1, 2, 3, 4]
+                },
+                {
+                    text: "2. 您皮膚曬黑的能力與持久度？",
+                    options: ["完全無法曬黑，只會曬傷", "膚色輕微加深，一週內褪去", "可逐漸曬成均勻淺古銅色，維持1-2週", "極易曬成深色，維持數週以上"],
+                    scores: [1, 2, 3, 4]
+                },
+                {
+                    text: "3. 您天生的髮色屬於？",
+                    options: ["淺金色/紅色", "亞麻色/深金色", "深褐色/淺棕色", "黑色/深棕色"],
+                    scores: [1, 2, 3, 4]
+                },
+                {
+                    text: "4. 您眼睛的虹膜顏色？",
+                    options: ["淺藍/淺灰/綠", "藍色/灰色/淺褐色", "淺啡色/淡褐色", "深褐色/黑色"],
+                    scores: [1, 2, 3, 4]
+                },
+                {
+                    text: "5. 您面部皮膚對陽光（或紫外線）的敏感程度？",
+                    options: ["非常敏感，容易泛紅", "敏感，短暫曝曬即反應", "一般，需要較長時間曝曬", "不敏感，幾乎無反應"],
+                    scores: [1, 2, 3, 4]
+                },
+                {
+                    text: "6. 您是否曾因光學療程（如激光、彩光）後出現反黑、水泡或色素異常？",
+                    options: ["從未接受任何療程", "曾接受但無任何不良反應", "曾接受並發生暫時性反黑", "曾接受並發生持續色素異常或水泡"],
+                    scores: [1, 2, 3, 4]
+                }
+            ];
+
+            let currentStep = 0;
+            let scoreHistory = [];
+
+            const container = document.getElementById('dynamicClinicalContent');
+
+            function getSkinKnowledge(typeKey) {
+                const knowledgeDB = {
+                    'I': {
+                        risk: '極易反黑、紅腫或水泡，發炎後色素沉著機率非常高。',
+                        aftercare: '術後首72小時密集冰敷保濕，使用無刺激修復霜。嚴格防曬3個月以上（純物理SPF50+）。避免任何熱感療程至少4週。'
+                    },
+                    'II': {
+                        risk: '反黑風險高，容易出現延遲性紅斑及色素沉澱。',
+                        aftercare: '療程後一週內使用溫和保濕產品，搭配抗氧化精華。每日防曬不可中斷，盡量選擇寬頻防曬SPF50。'
+                    },
+                    'III': {
+                        risk: '中度反黑風險，可能出現暫時性色素沉澱，通常幾個月內消退。',
+                        aftercare: '加強保濕與防曬，可選用左旋C或傳明酸產品預防反黑。療程間隔至少4週。'
+                    },
+                    'IV': {
+                        risk: '較低反黑風險，但仍有機會發生延遲性反黑，尤其是發數過多時。',
+                        aftercare: '注意術後一週可能出現短暫膚色加深，持續使用淡斑精華與防曬SPF30以上即可。'
+                    },
+                    'V': {
+                        risk: '反黑機率不高，但可能出現膚色不均或局部色素沉澱，較難察覺。',
+                        aftercare: '建議使用溫和美白產品（如熊果素），避免去角質。防曬依然必要，SPF15–30。'
+                    },
+                    'VI': {
+                        risk: '極低反黑風險，但須留意表皮黑色素活躍，可能導致療程後短暫暗沉。',
+                        aftercare: '術後可搭配保濕修護，避免過度美白。日常防曬可維持基本SPF15，減少紫外線累積傷害。'
+                    }
+                };
+                return knowledgeDB[typeKey] || knowledgeDB['III'];
+            }
+
+            function calculateType(totalScore) {
+                if (totalScore <= 8) return { type: 'I · 極度白皙', risk: '光敏感性極高 · 建議最低能量參數', spf: 'SPF 50+ 純物理防曬', key: 'I' };
+                if (totalScore <= 12) return { type: 'II · 白皙', risk: '高光敏感 · 謹慎設定參數', spf: 'SPF 30–50 寬頻防曬', key: 'II' };
+                if (totalScore <= 16) return { type: 'III · 中等', risk: '中等光敏感 · 常規參數', spf: 'SPF 30+ 每日使用', key: 'III' };
+                if (totalScore <= 20) return { type: 'IV · 橄欖色', risk: '低光敏感 · 留意延遲性反黑', spf: 'SPF 15–30 日常防護', key: 'IV' };
+                if (totalScore <= 23) return { type: 'V · 棕色', risk: '極低光敏感 · 注意黑色素競爭', spf: 'SPF 15+ 避免紫外線', key: 'V' };
+                return { type: 'VI · 深棕色', risk: '最低光敏感 · 適合長波長', spf: 'SPF 15+ 寬頻防曬', key: 'VI' };
+            }
+
+            function renderQuestion() {
+                const q = questions[currentStep];
+                const progress = ((currentStep) / questions.length) * 100;
+
+                let html = `
+                    <div class="progress-clinical">
+                        <div class="progress-fill-clinical" style="width: ${progress}%;"></div>
+                    </div>
+                    <div class="step-indicator">
+                        <span>第 ${currentStep+1} 章 · 共六章</span>
+                        <span>${Math.round(progress)}% 完成</span>
+                    </div>
+                    <div class="question-pane">
+                        <div class="question-num">Q${currentStep+1}</div>
+                        <div class="question-text-clinical">${q.text}</div>
+                        <div class="options-clinical" id="optionsClinical">
+                `;
+
+                q.options.forEach((opt, idx) => {
+                    const isSelected = scoreHistory[currentStep] === q.scores[idx];
+                    const selectedClass = isSelected ? 'selected' : '';
+                    html += `<div class="option-clinical-item ${selectedClass}" data-opt-index="${idx}">${opt}</div>`;
+                });
+
+                html += `</div></div>`;
+                container.innerHTML = html;
+
+                document.querySelectorAll('.option-clinical-item').forEach(el => {
+                    el.addEventListener('click', function(e) {
+                        const idx = parseInt(this.dataset.optIndex);
+                        const chosenScore = q.scores[idx];
+                        scoreHistory[currentStep] = chosenScore;
+                        document.querySelectorAll('.option-clinical-item').forEach(opt => opt.classList.remove('selected'));
+                        this.classList.add('selected');
+                        setTimeout(() => {
+                            if (currentStep < questions.length - 1) {
+                                currentStep++;
+                                renderQuestion();
+                            } else {
+                                renderResult();
+                            }
+                        }, 300);
+                    });
+                });
+            }
+
+            function renderResult() {
+                while (scoreHistory.length < questions.length) scoreHistory.push(1);
+                const total = scoreHistory.reduce((acc, v) => acc + v, 0);
+                const skin = calculateType(total);
+                const knowledge = getSkinKnowledge(skin.key);
+
+                let html = `
+                    <div class="progress-clinical">
+                        <div class="progress-fill-clinical" style="width: 100%;"></div>
+                    </div>
+                    <div class="step-indicator"><span>完成</span><span>六章終</span></div>
+                    <div class="result-clinical">
+                        <div class="pretest-result-label">您的肌膚光型</div>
+                        <div class="result-type-clinical">${skin.type}</div>
+                        <div class="result-desc-clinical">${skin.risk}</div>
+                        <div class="spf-recommend">${skin.spf}</div>
+                        <div class="knowledge-card">
+                            <h3>專屬護理指南</h3>
+                            <div class="knowledge-grid">
+                                <div class="knowledge-item"><h4>⚠️ 反黑風險</h4><p>${knowledge.risk}</p></div>
+                                <div class="knowledge-item"><h4>💧 術後保養</h4><p>${knowledge.aftercare}</p></div>
+                                <div class="knowledge-item"><h4>🛡️ 核心防曬</h4><p>${skin.spf}，搭配物理遮蔽。避免酸類一週。</p></div>
+                            </div>
+                        </div>
+                        <div class="score-display">光型積分 · ${total}/24</div>
+                        <div style="text-align:center;"><button class="btn-restart-clinical" id="restartClinicalBtn">再次體驗</button></div>
+                    </div>
+                `;
+                container.innerHTML = html;
+                document.getElementById('restartClinicalBtn')?.addEventListener('click', () => {
+                    currentStep = 0;
+                    scoreHistory = [];
+                    renderQuestion();
+                });
+            }
+            renderQuestion();
+        })();
+    </script>
+</body>
+</html>
